@@ -1,3 +1,40 @@
 {
-  "reported_items": []
+  "reported_items": [
+    {
+      "title": "Microsoft white paper 'AI Safety Can't Wait' (Dec 8)",
+      "url": "https://appdevelopermagazine.com/ai-safety-plan-from-microsoft/"
+    },
+    {
+      "title": "Joint ONCD/NSA/CISA statement on AI and cryptography (Dec 2)",
+      "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance"
+    },
+    {
+      "title": "Anthropic and OpenAI joint statement on cryptography weaknesses (Dec 5)",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+    },
+    {
+      "title": "Anthropic usage policy bans developing cryptographic attacks (Dec 8)",
+      "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html"
+    },
+    {
+      "title": "Schiff MONITOR Act introduced (Dec 3)",
+      "url": "https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-introduces-major-ai-safety-package-to-place-guardrails-on-frontier-development/"
+    },
+    {
+      "title": "SAFE AI Act discussion draft (Dec 2)",
+      "url": "https://beyer.house.gov/news/documentsingle.aspx?DocumentID=9319"
+    },
+    {
+      "title": "California AB 1 and SB 27 introduced (Dec 7)",
+      "url": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure"
+    },
+    {
+      "title": "UK AISI Zero Energy cyber range result for OpenAI GPT-6 Astra models (Dec 1)",
+      "url": "https://therecord.media/uk-aisi-security-tests-openai-gpt6-astra-gpt6-2-astra"
+    },
+    {
+      "title": "NYT report: China-linked hackers used AI tool Artex against US agencies (Dec 4)",
+      "url": "https://ca.finance.yahoo.com/news/china-linked-hackers-used-ai-010622715.html"
+    }
+  ]
 }
