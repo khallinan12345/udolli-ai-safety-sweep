@@ -35,7 +35,7 @@ MAX_SEARCH_USES = 20
 # Cap how many times we resume it so a stuck run fails instead of looping.
 MAX_CONTINUATIONS = 5
 
-MAX_TOKENS = 8000
+MAX_TOKENS = 16000
 
 
 def read_prompt() -> str:
@@ -102,6 +102,12 @@ def call_anthropic(message: str) -> str:
             max_tokens=MAX_TOKENS,
             tools=tools,
             messages=messages,
+        )
+
+    if response.stop_reason == "max_tokens":
+        raise RuntimeError(
+            f"Anthropic's response was cut off by the {MAX_TOKENS}-token limit before it "
+            "finished -- raise MAX_TOKENS in sweep.py"
         )
 
     text_parts = [block.text for block in response.content if block.type == "text"]
