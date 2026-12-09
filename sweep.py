@@ -111,12 +111,23 @@ def call_anthropic(message: str) -> str:
 
 
 def split_state_items(full_text: str) -> tuple[str, list[dict]]:
-    match = re.search(r"```state-items\s*(\[.*?\])\s*```", full_text, re.DOTALL)
-    if not match:
-        raise RuntimeError("model response did not include a state-items JSON block")
-    items = json.loads(match.group(1))
-    report_text = full_text[: match.start()].rstrip() + "\n"
-    return report_text, items
+    # Accept the fence whether or not the model labeled it "state-items",
+    # and take the LAST fenced block that parses as a JSON array -- the
+    # model doesn't always follow the label exactly, but it reliably puts
+    # this block last.
+    for match in reversed(list(re.finditer(r"```[a-zA-Z-]*\s*(\[.*?\])\s*```", full_text, re.DOTALL))):
+        try:
+            items = json.loads(match.group(1))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(items, list):
+            report_text = full_text[: match.start()].rstrip() + "\n"
+            return report_text, items
+
+    print("---- full model response (for debugging) ----", file=sys.stderr)
+    print(full_text, file=sys.stderr)
+    print("---- end of model response ----", file=sys.stderr)
+    raise RuntimeError("model response did not include a parseable state-items JSON block")
 
 
 def check_url(url: str) -> bool:
