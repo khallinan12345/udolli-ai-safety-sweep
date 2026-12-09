@@ -1,0 +1,48 @@
+name: Weekly AI-safety sweep
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Mondays 17:00 UTC. In February (US Pacific is on standard time, UTC-8)
+    # that lands at 9:00 AM Pacific, mid-morning as intended. GitHub's cron
+    # has no timezone support and never shifts for daylight saving on its
+    # own, so once the US moves to Pacific Daylight Time (UTC-7) this same
+    # 17:00 UTC run lands at 10:00 AM Pacific instead of 9:00 AM. Adjust the
+    # hour below if that drift matters to you.
+    - cron: "0 17 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run sweep
+        id: sweep
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REPORT_TO_EMAIL: ${{ secrets.REPORT_TO_EMAIL }}
+        run: python sweep.py
+
+      - name: Commit and push the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/ state.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed, nothing to commit."
+            exit 0
+          fi
+          git commit -m "Sweep ${{ steps.sweep.outputs.report_date }}: ${{ steps.sweep.outputs.item_count }} new item(s)"
+          git push
